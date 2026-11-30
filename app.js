@@ -31,10 +31,7 @@ root.classList.add("js");
 
 const language = document.querySelector("#site-language");
 const coverVideo = document.querySelector("#cover-video");
-const chineseIntro = { source: coverVideo.getAttribute("src"), poster: coverVideo.getAttribute("poster") };
-const englishIntro = { source: coverVideo.dataset.englishSrc, poster: coverVideo.dataset.englishPoster };
 const localeStorageKey = "tada-product-locale";
-const localeColumns = { en: 0, ja: 1 };
 const translatableFields = ["text", "aria-label", "alt", "content", "data-title"].flatMap(attribute => {
   const marker = attribute === "text" ? "data-i18n" : "data-i18n-" + attribute;
   return [...document.querySelectorAll("[" + marker + "]")].map(element => ({
@@ -44,23 +41,32 @@ const translatableFields = ["text", "aria-label", "alt", "content", "data-title"
     original: attribute === "text" ? element.textContent : element.getAttribute(attribute)
   }));
 });
+const localizedMedia = ["src", "href", "poster"].flatMap(attribute => {
+  const marker = "data-english-" + attribute;
+  return [...document.querySelectorAll("[" + marker + "]")].map(element => {
+    const target = attribute === "poster" && element.matches("a") ? "data-poster" : attribute;
+    return { element, attribute: target, chinese: element.getAttribute(target), english: element.getAttribute(marker) };
+  });
+});
 
 function applyLocale(locale) {
-  const column = localeColumns[locale];
+  const english = locale === "en";
   root.lang = locale;
   language.value = locale;
   translatableFields.forEach(({ element, attribute, key, original }) => {
-    const translation = productTranslations[key]?.[column] ?? original;
+    const translation = (english ? productTranslations[key] : undefined) ?? original;
     if (attribute === "text") element.textContent = translation;
     else element.setAttribute(attribute, translation);
   });
 
-  const intro = locale === "zh-CN" ? chineseIntro : englishIntro;
-  if (coverVideo.getAttribute("src") === intro.source) return false;
-  coverVideo.poster = intro.poster;
-  coverVideo.src = intro.source;
-  coverVideo.load();
-  return true;
+  const changedVideos = new Set();
+  localizedMedia.forEach(({ element, attribute, chinese, english: translated }) => {
+    const value = english ? translated : chinese;
+    if (element.getAttribute(attribute) === value) return;
+    element.setAttribute(attribute, value);
+    if (attribute === "src" && element.matches("video")) changedVideos.add(element);
+  });
+  changedVideos.forEach(video => video.load());
 }
 
 let savedLocale;
@@ -69,16 +75,16 @@ try {
 } catch {
   // Local file privacy settings can disable storage.
 }
-applyLocale(Object.hasOwn(localeColumns, savedLocale) ? savedLocale : "zh-CN");
+applyLocale(savedLocale === "en" || savedLocale === "ja" ? "en" : "zh-CN");
 language.closest(".language-switch").hidden = false;
 language.addEventListener("change", () => {
-  const introChanged = applyLocale(language.value);
+  applyLocale(language.value);
   try {
     localStorage.setItem(localeStorageKey, language.value);
   } catch {
     // The selected language still applies to the current page.
   }
-  if (introChanged) syncInlineVideos();
+  syncInlineVideos();
   syncNavigation();
 });
 

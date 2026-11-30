@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#faf7f0">
   <title data-i18n="pageTitle">TADA! 图然想起 · 产品介绍</title>
   <link rel="icon" href="assets/tada-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=20261130-intro">
-  <script src="locales.js?v=20261130-intro" defer></script>
-  <script src="app.js?v=20261130-intro" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-story">
+  <script src="locales.js?v=20261130-story" defer></script>
+  <script src="app.js?v=20261130-story" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
@@ -23,16 +23,15 @@
         <label class="language-switch" hidden>
           <span class="visually-hidden" data-i18n="language">页面语言</span>
           <select id="site-language">
-            <option lang="zh-CN" value="zh-CN">简体中文</option>
+            <option value="zh-CN" data-i18n="chineseOption">简体中文</option>
             <option lang="en" value="en">English</option>
-            <option lang="ja" value="ja">日本語</option>
           </select>
         </label>
       </div>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden><span data-i18n="menu">目录</span> <span aria-hidden="true">☰</span></button>
       <nav class="site-nav" id="site-nav" aria-label="页面目录" data-i18n-aria-label="navigation">
         <a href="#scene" data-i18n="sceneLabel">使用场景</a>
-        <a href="#workflow" data-i18n="workflowNav">收、找、用</a>
+        <a href="#workflow" data-i18n="workflowLabel">核心功能</a>
         <a href="#library" data-i18n="libraryLabel">日常管理</a>
       </nav>
       <div class="header-actions">
@@ -51,8 +50,8 @@
             <span class="hero-wordmark" lang="en">TADA<i>!</i></span>
             <span class="hero-name" lang="zh-CN">图然想起</span>
           </h1>
-          <p class="hero-line"><span data-i18n="heroLineFirst">收藏的参考图，</span><br><span data-i18n="heroLineSecond">想用时找得到。</span></p>
-          <p class="hero-description" data-i18n="heroDescription">随手收进一个库，用记得的画面找回，再把灵感带进下一次创作。</p>
+          <p class="hero-line" data-i18n="heroStory">「我明明收藏过，那张图去哪了？」</p>
+          <p class="hero-description" data-i18n="heroDescription">好看的图随手收藏，做到一半想用，却忘了存在哪儿。TADA! 就是为了解决这件小事而诞生的。</p>
           <div class="actions">
             <a class="button primary" href="#experience"><span data-i18n="tryNow">立即体验</span> <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#scene"><span data-i18n="seeItWork">看一次操作</span> <span aria-hidden="true">↓</span></a>
@@ -62,7 +61,7 @@
         <figure class="hero-media">
           <div class="landscape-phone">
             <video class="cover-video" id="cover-video" data-loop src="assets/intro-zh.mp4" poster="assets/intro-zh.webp"
-              data-english-src="assets/intro-en.mp4" data-english-poster="assets/intro-en.webp" width="1920" height="1080"
+              data-english-src="assets/en/intro.mp4" data-english-poster="assets/en/intro.webp" width="1920" height="1080"
               preload="none" muted loop playsinline controls aria-label="TADA! 产品介绍视频（中文版）" data-i18n-aria-label="coverVideoLabel"></video>
           </div>
           <figcaption data-i18n="coverSoundTip">默认静音，可在播放器里打开声音。</figcaption>
@@ -75,7 +74,7 @@
         <div class="scene-copy">
           <p class="eyebrow" data-i18n="sceneLabel">使用场景</p>
           <h2 id="scene-title"><span data-i18n="sceneTitleFirst">只记得画面，</span><br><span data-i18n="sceneTitleSecond">也能找回来。</span></h2>
-          <p data-i18n="sceneDescription">做海报时，想起以前存过一张黑猫插画。把记得的画面说出来，就能在自己的收藏里找。</p>
+          <p data-i18n="sceneDescription">海报做到一半，你想起那张存过的黑猫插画。相册和收藏夹都翻了一遍，还是没找到。打开 TADA!，把脑海里那一幕说出来，就能从自己的收藏里找回它。</p>
           <blockquote class="search-example">
             <span class="search-icon" aria-hidden="true"></span>
             <p data-i18n="searchExample">好像是沙发上趴着一只黑猫</p>
@@ -83,7 +82,7 @@
         </div>
         <figure class="scene-media">
           <div class="recording-frame">
-            <video data-loop src="assets/search.mp4" poster="assets/search.webp" width="888" height="1920" preload="none" muted loop playsinline controls aria-label="在收藏库输入黑猫画面描述并打开插画的实录" data-i18n-aria-label="searchVideoLabel"></video>
+            <video data-loop src="assets/search.mp4" poster="assets/search.webp" data-english-src="assets/en/search.mp4" data-english-poster="assets/en/search.webp" width="888" height="1920" preload="none" muted loop playsinline controls aria-label="在收藏库输入黑猫画面描述并打开插画的实录" data-i18n-aria-label="searchVideoLabel"></video>
           </div>
           <figcaption data-i18n="searchCaption">实录 · 按描述查找收藏</figcaption>
         </figure>
@@ -105,7 +104,7 @@
             </header>
             <figure>
               <div class="recording-frame">
-                <video data-loop src="assets/collect.mp4" poster="assets/collect.webp" width="576" height="1280" preload="none" muted loop playsinline controls aria-label="在安卓端将小红书参考收进 TADA 的实录" data-i18n-aria-label="collectVideoLabel"></video>
+                <video data-loop src="assets/collect.mp4" poster="assets/collect.webp" data-english-src="assets/en/collect.mp4" data-english-poster="assets/en/collect.webp" width="576" height="1280" preload="none" muted loop playsinline controls aria-label="在安卓端将小红书参考收进 TADA 的实录" data-i18n-aria-label="collectVideoLabel"></video>
               </div>
               <figcaption data-i18n="collectCaption">实录 · 小红书快捷导入</figcaption>
             </figure>
@@ -118,7 +117,7 @@
             </header>
             <figure>
               <div class="recording-frame">
-                <video data-loop src="assets/find-similar.mp4" poster="assets/similar-results.webp" width="888" height="1920" preload="none" muted loop playsinline controls aria-label="从黑猫插画详情页打开相似素材结果的实录" data-i18n-aria-label="findVideoLabel"></video>
+                <video data-loop src="assets/find-similar.mp4" poster="assets/similar-results.webp" data-english-src="assets/en/find.mp4" data-english-poster="assets/en/find.webp" width="888" height="1920" preload="none" muted loop playsinline controls aria-label="从黑猫插画详情页打开相似素材结果的实录" data-i18n-aria-label="findVideoLabel"></video>
               </div>
               <figcaption data-i18n="findCaption">实录 · 查找相似素材</figcaption>
             </figure>
@@ -131,7 +130,7 @@
             </header>
             <figure>
               <div class="recording-frame">
-                <video data-loop src="assets/create.mp4" poster="assets/create.webp" width="656" height="1280" preload="none" muted loop playsinline controls aria-label="用收藏素材编排海报灵感板的实录" data-i18n-aria-label="createVideoLabel"></video>
+                <video data-loop src="assets/create.mp4" poster="assets/create.webp" data-english-src="assets/en/create.mp4" data-english-poster="assets/en/create.webp" width="656" height="1280" preload="none" muted loop playsinline controls aria-label="用收藏素材编排海报灵感板的实录" data-i18n-aria-label="createVideoLabel"></video>
               </div>
               <figcaption data-i18n="createCaption">实录 · 排出一张海报灵感板</figcaption>
             </figure>
@@ -148,8 +147,8 @@
         </div>
         <div class="library-grid">
           <article class="library-card">
-            <a class="image-link library-image" href="assets/projects.webp" data-preview="image" data-title="项目页面" data-i18n-data-title="projectPreview">
-              <img src="assets/projects.webp" alt="项目页面中的手动分类与项目预览" data-i18n-alt="projectAlt" width="640" height="1280" loading="lazy" decoding="async">
+            <a class="image-link library-image" href="assets/projects.webp" data-english-href="assets/en/projects.webp" data-preview="image" data-title="项目页面" data-i18n-data-title="projectPreview">
+              <img src="assets/projects.webp" data-english-src="assets/en/projects.webp" alt="项目页面中的手动分类与项目预览" data-i18n-alt="projectAlt" width="640" height="1280" loading="lazy" decoding="async">
               <span class="zoom-icon" aria-hidden="true">+</span>
             </a>
             <div>
@@ -158,8 +157,8 @@
             </div>
           </article>
           <article class="library-card">
-            <a class="image-link library-image" href="assets/calendar.webp" data-preview="image" data-title="日历与收藏热力图" data-i18n-data-title="calendarPreview">
-              <img src="assets/calendar.webp" alt="TADA! 日历中的每日灵感和收藏热力图" data-i18n-alt="calendarAlt" width="640" height="1280" loading="lazy" decoding="async">
+            <a class="image-link library-image" href="assets/calendar.webp" data-english-href="assets/en/calendar.webp" data-preview="image" data-title="日历与收藏热力图" data-i18n-data-title="calendarPreview">
+              <img src="assets/calendar.webp" data-english-src="assets/en/calendar.webp" alt="TADA! 日历中的每日灵感和收藏热力图" data-i18n-alt="calendarAlt" width="640" height="1280" loading="lazy" decoding="async">
               <span class="zoom-icon" aria-hidden="true">+</span>
             </a>
             <div>
@@ -195,8 +194,8 @@
           </article>
         </div>
         <div class="demo-links">
-          <a href="assets/guide.mp4" data-preview="video" data-poster="assets/guide.webp" data-title="新手引导" data-i18n-data-title="guideTitle" data-i18n="guideAction">看新手引导</a>
-          <a href="assets/full-demo.mp4" data-preview="video" data-poster="assets/full-demo.webp" data-title="完整操作演示" data-i18n-data-title="demoTitle" data-i18n="demoAction">看完整演示</a>
+          <a href="assets/guide.mp4" data-english-href="assets/en/guide.mp4" data-preview="video" data-poster="assets/guide.webp" data-english-poster="assets/en/guide.webp" data-title="新手引导" data-i18n-data-title="guideTitle" data-i18n="guideAction">看新手引导</a>
+          <a href="assets/full-demo.mp4" data-english-href="assets/en/full-demo.mp4" data-preview="video" data-poster="assets/full-demo.webp" data-english-poster="assets/en/full-demo.webp" data-title="完整操作演示" data-i18n-data-title="demoTitle" data-i18n="demoAction">看完整演示</a>
         </div>
       </div>
     </section>

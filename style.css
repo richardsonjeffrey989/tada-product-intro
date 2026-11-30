@@ -242,7 +242,7 @@ figcaption { margin-top: .68rem; color: var(--soft-ink); font-size: .79rem; line
   align-items: center;
   gap: clamp(2rem, 8vw, 8rem);
 }
-.scene-copy > p:not(.eyebrow), .experience-layout p:not(.eyebrow) { margin-top: 1.05rem; max-width: 24rem; color: var(--soft-ink); }
+.scene-copy > p:not(.eyebrow) { margin-top: 1.05rem; max-width: 24rem; color: var(--soft-ink); }
 .search-example {
   align-items: center;
   display: flex;
@@ -339,13 +339,26 @@ figcaption { margin-top: .68rem; color: var(--soft-ink); font-size: .79rem; line
 .library-image { width: min(100%, 12.15rem); justify-self: center; }
 .library-image img { width: 100%; border-radius: .38rem; }
 
-.experience-layout {
+.access-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(13rem, max-content);
-  align-items: end;
-  gap: 1.3rem 3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.3vw, 1.55rem);
 }
-.experience-actions { display: grid; justify-items: start; gap: .7rem; }
+.access-option {
+  display: grid;
+  align-content: start;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  gap: .6rem;
+  padding: clamp(1rem, 2.6vw, 1.85rem);
+  border: 1px solid var(--line);
+  border-radius: .72rem;
+  background: var(--card);
+}
+.access-option p { color: var(--soft-ink); font-size: .93rem; }
+.access-action { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; align-self: start; margin-top: .22rem; }
+.access-action small { color: var(--soft-ink); font-size: .8rem; }
+.experience-layout .demo-links { margin-top: 1.15rem; }
 .demo-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .87rem; color: var(--terracotta-dark); }
 .demo-links a { text-underline-offset: .33em; }
 .demo-links a:hover { color: var(--terracotta); }
@@ -407,7 +420,7 @@ figcaption { margin-top: .68rem; color: var(--soft-ink); font-size: .79rem; line
 @media (max-width: 650px) {
   .wordmark { font-size: 1.55rem; gap: .42rem; }
   .wordmark img { width: 1.72rem; }
-  .hero, .scene-layout, .workflow-grid, .library-grid, .experience-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero, .scene-layout, .workflow-grid, .library-grid, .access-grid { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 1.75rem; }
   .hero-wordmark { font-size: clamp(5.1rem, 17vw, 7.6rem); }
   .hero-name { font-size: clamp(2rem, 7vw, 3rem); }
@@ -423,7 +436,7 @@ figcaption { margin-top: .68rem; color: var(--soft-ink); font-size: .79rem; line
   .workflow-card .recording-frame img, .workflow-card video { height: min(94vw, 24rem); }
   .workflow-card figure { margin-top: 0; }
   .library-card { grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); }
-  .experience-layout { align-items: start; }
+  .access-option { grid-template-rows: auto; grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

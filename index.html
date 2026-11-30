@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#faf7f0">
   <title data-i18n="pageTitle">TADA! 图然想起 · 产品介绍</title>
   <link rel="icon" href="assets/tada-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css">
-  <script src="locales.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-access">
+  <script src="locales.js?v=20261130-access" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -37,7 +37,7 @@
       </nav>
       <div class="header-actions">
         <a class="header-story" href="https://richardsonjeffrey989.github.io/tada-portfolio-ppt/presentation.html" target="_blank" rel="noopener"><span data-i18n="designStory">设计故事</span> <span aria-hidden="true">↗</span></a>
-        <a class="header-product" href="https://shoucang.165-22-254-236.sslip.io/" target="_blank" rel="noopener"><span data-i18n="openProduct">打开产品</span> <span aria-hidden="true">↗</span></a>
+        <a class="header-product" href="https://shoucang.8-218-170-44.sslip.io/main?data=live" target="_blank" rel="noopener"><span data-i18n="openProduct">打开产品</span> <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
@@ -54,7 +54,7 @@
           <p class="hero-line"><span data-i18n="heroLineFirst">收藏的参考图，</span><br><span data-i18n="heroLineSecond">想用时找得到。</span></p>
           <p class="hero-description" data-i18n="heroDescription">随手收进一个库，用记得的画面找回，再把灵感带进下一次创作。</p>
           <div class="actions">
-            <a class="button primary" href="https://shoucang.165-22-254-236.sslip.io/" target="_blank" rel="noopener"><span data-i18n="tryNow">立即体验</span> <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#experience"><span data-i18n="tryNow">立即体验</span> <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#scene"><span data-i18n="seeItWork">看一次操作</span> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -182,17 +182,30 @@
 
     <section class="section experience-section" id="experience" aria-labelledby="experience-title">
       <div class="wrap experience-layout">
-        <div>
+        <div class="section-head">
           <p class="eyebrow" data-i18n="experienceLabel">开始体验</p>
-          <h2 id="experience-title" data-i18n="experienceTitle">试着找回一张参考图。</h2>
-          <p data-i18n="experienceDescription">打开收藏库，用一句话描述你记得的画面。</p>
+          <h2 id="experience-title" data-i18n="experienceTitle">选一种方式体验 TADA!</h2>
         </div>
-        <div class="experience-actions">
-          <a class="button primary" href="https://shoucang.165-22-254-236.sslip.io/" target="_blank" rel="noopener"><span data-i18n="openTada">打开 TADA!</span> <span aria-hidden="true">↗</span></a>
-          <div class="demo-links">
-            <a href="assets/guide.mp4" data-preview="video" data-poster="assets/guide.webp" data-title="新手引导" data-i18n-data-title="guideTitle" data-i18n="guideAction">看新手引导</a>
-            <a href="assets/full-demo.mp4" data-preview="video" data-poster="assets/full-demo.webp" data-title="完整操作演示" data-i18n-data-title="demoTitle" data-i18n="demoAction">看完整演示</a>
-          </div>
+        <div class="access-grid">
+          <article class="access-option">
+            <h3 data-i18n="guestTitle">浏览游客库</h3>
+            <p data-i18n="guestDescription">游客和已分配账号的用户都可以从这里进入。此入口不显示收图口令。</p>
+            <div class="access-action">
+              <a class="button secondary" href="https://shoucang.8-218-170-44.sslip.io/main?data=live" target="_blank" rel="noopener"><span data-i18n="guestAction">打开游客库</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="access-option">
+            <h3 data-i18n="signupTitle">注册并获取收图口令</h3>
+            <p data-i18n="signupDescription">邀请码会自动填好。注册成功后，可在「设置 → 账户」复制个人收图口令。</p>
+            <div class="access-action">
+              <a class="button primary" href="https://shoucang.8-218-170-44.sslip.io/register?code=TADA-BF799F86" target="_blank" rel="noopener"><span data-i18n="signupAction">用邀请链接注册</span> <span aria-hidden="true">↗</span></a>
+              <small data-i18n="signupLimit">此邀请可供 20 人注册</small>
+            </div>
+          </article>
+        </div>
+        <div class="demo-links">
+          <a href="assets/guide.mp4" data-preview="video" data-poster="assets/guide.webp" data-title="新手引导" data-i18n-data-title="guideTitle" data-i18n="guideAction">看新手引导</a>
+          <a href="assets/full-demo.mp4" data-preview="video" data-poster="assets/full-demo.webp" data-title="完整操作演示" data-i18n-data-title="demoTitle" data-i18n="demoAction">看完整演示</a>
         </div>
       </div>
     </section>

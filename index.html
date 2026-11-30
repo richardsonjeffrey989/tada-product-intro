@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-i18n-content="description" content="TADA! 图然想起，为视觉创作者做的 AI 素材收藏与检索工具。随手收集、按画面找回，再把参考用进创作。">
+  <meta name="theme-color" content="#faf7f0">
+  <title data-i18n="pageTitle">TADA! 图然想起 · 产品介绍</title>
+  <link rel="icon" href="assets/tada-mark.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="locales.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-brand">
+        <a class="wordmark" href="#top" aria-label="TADA! 图然想起 首页" data-i18n-aria-label="home">
+          <img src="assets/tada-mark.webp" alt="" width="525" height="520">
+          <span lang="en">TADA<i>!</i></span>
+        </a>
+        <label class="language-switch" hidden>
+          <span class="visually-hidden" data-i18n="language">页面语言</span>
+          <select id="site-language">
+            <option lang="zh-CN" value="zh-CN">简体中文</option>
+            <option lang="en" value="en">English</option>
+            <option lang="ja" value="ja">日本語</option>
+          </select>
+        </label>
+      </div>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden><span data-i18n="menu">目录</span> <span aria-hidden="true">☰</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="页面目录" data-i18n-aria-label="navigation">
+        <a href="#scene" data-i18n="sceneLabel">使用场景</a>
+        <a href="#workflow" data-i18n="workflowNav">收、找、用</a>
+        <a href="#library" data-i18n="libraryLabel">日常管理</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-story" href="https://richardsonjeffrey989.github.io/tada-portfolio-ppt/presentation.html" target="_blank" rel="noopener"><span data-i18n="designStory">设计故事</span> <span aria-hidden="true">↗</span></a>
+        <a class="header-product" href="https://shoucang.165-22-254-236.sslip.io/" target="_blank" rel="noopener"><span data-i18n="openProduct">打开产品</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero-section" aria-labelledby="hero-title">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroLabel">给视觉创作者的 AI 素材工具</p>
+          <h1 id="hero-title">
+            <span class="hero-wordmark" lang="en">TADA<i>!</i></span>
+            <span class="hero-name" lang="zh-CN">图然想起</span>
+          </h1>
+          <p class="hero-line"><span data-i18n="heroLineFirst">收藏的参考图，</span><br><span data-i18n="heroLineSecond">想用时找得到。</span></p>
+          <p class="hero-description" data-i18n="heroDescription">随手收进一个库，用记得的画面找回，再把灵感带进下一次创作。</p>
+          <div class="actions">
+            <a class="button primary" href="https://shoucang.165-22-254-236.sslip.io/" target="_blank" rel="noopener"><span data-i18n="tryNow">立即体验</span> <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#scene"><span data-i18n="seeItWork">看一次操作</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="landscape-phone">
+            <!-- Replace the placeholder inside this frame with the finished landscape video. -->
+            <div class="cover-preview">
+              <div class="cover-preview-copy">
+                <img src="assets/tada-mark.webp" width="525" height="520" alt="">
+                <p class="cover-preview-wordmark" lang="en">TADA!</p>
+                <p class="cover-preview-title" data-i18n="coverTitle">产品介绍视频</p>
+                <span class="preview-status" data-i18n="coverStatus">横版成片待更新</span>
+              </div>
+              <div class="cover-art" aria-hidden="true">
+                <img src="assets/board-original.jpg" alt="" width="1200" height="2670">
+              </div>
+            </div>
+          </div>
+          <figcaption data-i18n="coverCredit">画面来自 TADA! 灵感板</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section scene-section" id="scene" aria-labelledby="scene-title">
+      <div class="wrap scene-layout">
+        <div class="scene-copy">
+          <p class="eyebrow" data-i18n="sceneLabel">使用场景</p>
+          <h2 id="scene-title"><span data-i18n="sceneTitleFirst">只记得画面，</span><br><span data-i18n="sceneTitleSecond">也能找回来。</span></h2>
+          <p data-i18n="sceneDescription">做海报时，想起以前存过一张黑猫插画。把记得的画面说出来，就能在自己的收藏里找。</p>
+          <blockquote class="search-example">
+            <span class="search-icon" aria-hidden="true"></span>
+            <p data-i18n="searchExample">好像是沙发上趴着一只黑猫</p>
+          </blockquote>
+        </div>
+        <figure class="scene-media">
+          <div class="recording-frame">
+            <video data-loop src="assets/search.mp4" poster="assets/search.webp" width="888" height="1920" preload="none" muted loop playsinline controls aria-label="在收藏库输入黑猫画面描述并打开插画的实录" data-i18n-aria-label="searchVideoLabel"></video>
+          </div>
+          <figcaption data-i18n="searchCaption">实录 · 按描述查找收藏</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section workflow-section" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="workflowLabel">核心功能</p>
+          <h2 id="workflow-title" data-i18n="workflowTitle">收进来，找得到，用得上。</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <header>
+              <span class="feature-letter" aria-hidden="true" data-i18n="collectLabel">收</span>
+              <h3 data-i18n="collectTitle">随手收进收藏库</h3>
+              <p data-i18n="collectDescription">导入相册图片，或用平台快捷方式把看到的参考收进同一个库。</p>
+            </header>
+            <figure>
+              <div class="recording-frame">
+                <video data-loop src="assets/collect.mp4" poster="assets/collect.webp" width="576" height="1280" preload="none" muted loop playsinline controls aria-label="在安卓端将小红书参考收进 TADA 的实录" data-i18n-aria-label="collectVideoLabel"></video>
+              </div>
+              <figcaption data-i18n="collectCaption">实录 · 小红书快捷导入</figcaption>
+            </figure>
+          </article>
+          <article class="workflow-card">
+            <header>
+              <span class="feature-letter" aria-hidden="true" data-i18n="findLabel">找</span>
+              <h3 data-i18n="findTitle">顺着画面线索找</h3>
+              <p data-i18n="findDescription">描述你记得的颜色、物件或场景。找到一张图后，还可以继续找相似参考。</p>
+            </header>
+            <figure>
+              <div class="recording-frame">
+                <video data-loop src="assets/find-similar.mp4" poster="assets/similar-results.webp" width="888" height="1920" preload="none" muted loop playsinline controls aria-label="从黑猫插画详情页打开相似素材结果的实录" data-i18n-aria-label="findVideoLabel"></video>
+              </div>
+              <figcaption data-i18n="findCaption">实录 · 查找相似素材</figcaption>
+            </figure>
+          </article>
+          <article class="workflow-card">
+            <header>
+              <span class="feature-letter" aria-hidden="true" data-i18n="createLabel">用</span>
+              <h3 data-i18n="createTitle">把参考变成灵感板</h3>
+              <p data-i18n="createDescription">把找回的图加入项目，在灵感板上编排图片、文字和色彩。</p>
+            </header>
+            <figure>
+              <div class="recording-frame">
+                <video data-loop src="assets/create.mp4" poster="assets/create.webp" width="656" height="1280" preload="none" muted loop playsinline controls aria-label="用收藏素材编排海报灵感板的实录" data-i18n-aria-label="createVideoLabel"></video>
+              </div>
+              <figcaption data-i18n="createCaption">实录 · 排出一张海报灵感板</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section library-section" id="library" aria-labelledby="library-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="libraryLabel">日常管理</p>
+          <h2 id="library-title" data-i18n="libraryTitle">收藏多了，也能理清。</h2>
+        </div>
+        <div class="library-grid">
+          <article class="library-card">
+            <a class="image-link library-image" href="assets/projects.webp" data-preview="image" data-title="项目页面" data-i18n-data-title="projectPreview">
+              <img src="assets/projects.webp" alt="项目页面中的手动分类与项目预览" data-i18n-alt="projectAlt" width="640" height="1280" loading="lazy" decoding="async">
+              <span class="zoom-icon" aria-hidden="true">+</span>
+            </a>
+            <div>
+              <h3 data-i18n="projectTitle">按项目整理参考</h3>
+              <p data-i18n="projectDescription">用自动分类浏览同类素材，也可以自己建项目，把某次创作需要的参考收在一处。</p>
+            </div>
+          </article>
+          <article class="library-card">
+            <a class="image-link library-image" href="assets/calendar.webp" data-preview="image" data-title="日历与收藏热力图" data-i18n-data-title="calendarPreview">
+              <img src="assets/calendar.webp" alt="TADA! 日历中的每日灵感和收藏热力图" data-i18n-alt="calendarAlt" width="640" height="1280" loading="lazy" decoding="async">
+              <span class="zoom-icon" aria-hidden="true">+</span>
+            </a>
+            <div>
+              <h3 data-i18n="calendarTitle">按日期回看收藏</h3>
+              <p data-i18n="calendarDescription">在日历里看每日灵感，也可以点开收藏热力图，回到某一天收下的图片。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap experience-layout">
+        <div>
+          <p class="eyebrow" data-i18n="experienceLabel">开始体验</p>
+          <h2 id="experience-title" data-i18n="experienceTitle">试着找回一张参考图。</h2>
+          <p data-i18n="experienceDescription">打开收藏库，用一句话描述你记得的画面。</p>
+        </div>
+        <div class="experience-actions">
+          <a class="button primary" href="https://shoucang.165-22-254-236.sslip.io/" target="_blank" rel="noopener"><span data-i18n="openTada">打开 TADA!</span> <span aria-hidden="true">↗</span></a>
+          <div class="demo-links">
+            <a href="assets/guide.mp4" data-preview="video" data-poster="assets/guide.webp" data-title="新手引导" data-i18n-data-title="guideTitle" data-i18n="guideAction">看新手引导</a>
+            <a href="assets/full-demo.mp4" data-preview="video" data-poster="assets/full-demo.webp" data-title="完整操作演示" data-i18n-data-title="demoTitle" data-i18n="demoAction">看完整演示</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top" aria-label="TADA! 图然想起">
+        <img src="assets/tada-mark.webp" alt="" width="525" height="520">
+        <span lang="en">TADA<i>!</i></span>
+      </a>
+      <a class="back-top" href="#top"><span data-i18n="backTop">回到顶部</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="preview-dialog" id="media-preview" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <h2 id="preview-title" data-i18n="previewTitle">素材预览</h2>
+      <form method="dialog"><button type="submit" class="preview-close" aria-label="关闭预览" data-i18n-aria-label="closePreview">×</button></form>
+    </div>
+    <img alt="" hidden>
+    <video preload="none" muted loop playsinline controls hidden></video>
+  </dialog>
+</body>
+</html>
+

@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#faf7f0">
   <title data-i18n="pageTitle">TADA! 图然想起 · 产品介绍</title>
   <link rel="icon" href="assets/tada-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=20261130-access">
-  <script src="locales.js?v=20261130-access" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-intro">
+  <script src="locales.js?v=20261130-intro" defer></script>
+  <script src="app.js?v=20261130-intro" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
@@ -61,20 +61,11 @@
 
         <figure class="hero-media">
           <div class="landscape-phone">
-            <!-- Replace the placeholder inside this frame with the finished landscape video. -->
-            <div class="cover-preview">
-              <div class="cover-preview-copy">
-                <img src="assets/tada-mark.webp" width="525" height="520" alt="">
-                <p class="cover-preview-wordmark" lang="en">TADA!</p>
-                <p class="cover-preview-title" data-i18n="coverTitle">产品介绍视频</p>
-                <span class="preview-status" data-i18n="coverStatus">横版成片待更新</span>
-              </div>
-              <div class="cover-art" aria-hidden="true">
-                <img src="assets/board-original.jpg" alt="" width="1200" height="2670">
-              </div>
-            </div>
+            <video class="cover-video" id="cover-video" data-loop src="assets/intro-zh.mp4" poster="assets/intro-zh.webp"
+              data-english-src="assets/intro-en.mp4" data-english-poster="assets/intro-en.webp" width="1920" height="1080"
+              preload="none" muted loop playsinline controls aria-label="TADA! 产品介绍视频（中文版）" data-i18n-aria-label="coverVideoLabel"></video>
           </div>
-          <figcaption data-i18n="coverCredit">画面来自 TADA! 灵感板</figcaption>
+          <figcaption data-i18n="coverSoundTip">默认静音，可在播放器里打开声音。</figcaption>
         </figure>
       </div>
     </section>

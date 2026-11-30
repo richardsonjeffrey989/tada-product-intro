@@ -30,6 +30,9 @@ syncMenu();
 root.classList.add("js");
 
 const language = document.querySelector("#site-language");
+const coverVideo = document.querySelector("#cover-video");
+const chineseIntro = { source: coverVideo.getAttribute("src"), poster: coverVideo.getAttribute("poster") };
+const englishIntro = { source: coverVideo.dataset.englishSrc, poster: coverVideo.dataset.englishPoster };
 const localeStorageKey = "tada-product-locale";
 const localeColumns = { en: 0, ja: 1 };
 const translatableFields = ["text", "aria-label", "alt", "content", "data-title"].flatMap(attribute => {
@@ -51,6 +54,13 @@ function applyLocale(locale) {
     if (attribute === "text") element.textContent = translation;
     else element.setAttribute(attribute, translation);
   });
+
+  const intro = locale === "zh-CN" ? chineseIntro : englishIntro;
+  if (coverVideo.getAttribute("src") === intro.source) return false;
+  coverVideo.poster = intro.poster;
+  coverVideo.src = intro.source;
+  coverVideo.load();
+  return true;
 }
 
 let savedLocale;
@@ -62,12 +72,13 @@ try {
 applyLocale(Object.hasOwn(localeColumns, savedLocale) ? savedLocale : "zh-CN");
 language.closest(".language-switch").hidden = false;
 language.addEventListener("change", () => {
-  applyLocale(language.value);
+  const introChanged = applyLocale(language.value);
   try {
     localStorage.setItem(localeStorageKey, language.value);
   } catch {
     // The selected language still applies to the current page.
   }
+  if (introChanged) syncInlineVideos();
   syncNavigation();
 });
 
@@ -98,17 +109,26 @@ const inlineVideos = [...document.querySelectorAll("video[data-loop]")];
 const visibleVideos = new Set();
 let previewOpener;
 
-function playMuted(video) {
-  video.muted = true;
+function playVideo(video) {
   video.play().catch(() => {
     // Playback can be interrupted when a video scrolls away. Controls remain available.
   });
 }
 
+function playMuted(video) {
+  video.muted = true;
+  playVideo(video);
+}
+
 function syncInlineVideos() {
   inlineVideos.forEach(video => {
-    if (visibleVideos.has(video) && !document.hidden && !preview.open) playMuted(video);
-    else video.pause();
+    if (!visibleVideos.has(video) || document.hidden || preview.open) {
+      video.pause();
+    } else if (video === coverVideo) {
+      playVideo(video);
+    } else {
+      playMuted(video);
+    }
   });
 }
 

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#faf7f0">
   <title data-i18n="pageTitle">TADA! 图然想起 · 产品介绍</title>
   <link rel="icon" href="assets/tada-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=20261130-story">
-  <script src="locales.js?v=20261130-story" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-origin">
+  <script src="locales.js?v=20261130-origin" defer></script>
   <script src="app.js?v=20261130-story" defer></script>
 </head>
 <body id="top">
@@ -50,11 +50,11 @@
             <span class="hero-wordmark" lang="en">TADA<i>!</i></span>
             <span class="hero-name" lang="zh-CN">图然想起</span>
           </h1>
-          <p class="hero-line" data-i18n="heroStory">「我明明收藏过，那张图去哪了？」</p>
-          <p class="hero-description" data-i18n="heroDescription">好看的图随手收藏，做到一半想用，却忘了存在哪儿。TADA! 就是为了解决这件小事而诞生的。</p>
+          <p class="hero-line"><span data-i18n="heroLineFirst">收藏的参考图，</span><br><span data-i18n="heroLineSecond">想用时找得到。</span></p>
+          <p class="hero-description" data-i18n="heroDescription">收好平时遇到的好图，为下一次创作攒一份灵感。</p>
           <div class="actions">
             <a class="button primary" href="#experience"><span data-i18n="tryNow">立即体验</span> <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#scene"><span data-i18n="seeItWork">看一次操作</span> <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#origin"><span data-i18n="readOrigin">为什么做 TADA!</span> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
@@ -69,12 +69,23 @@
       </div>
     </section>
 
+    <section class="section origin-section" id="origin" aria-labelledby="origin-title">
+      <div class="wrap origin-layout">
+        <h2 id="origin-title" data-i18n="originTitle">「我明明收藏过。」</h2>
+        <div class="origin-copy">
+          <p data-i18n="originMoment">设计做到一半，你想用前几天存的一张参考图。翻完相册、浏览器书签和社交平台的收藏夹，还是没找到。</p>
+          <p data-i18n="originPurpose">TADA! 就是为这件事做的。把散落在各处的参考收进一个库，想用时，凭记得的画面就能找回来。</p>
+          <a class="origin-next" href="#scene"><span data-i18n="seeItWork">看一次操作</span> <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="section scene-section" id="scene" aria-labelledby="scene-title">
       <div class="wrap scene-layout">
         <div class="scene-copy">
           <p class="eyebrow" data-i18n="sceneLabel">使用场景</p>
           <h2 id="scene-title"><span data-i18n="sceneTitleFirst">只记得画面，</span><br><span data-i18n="sceneTitleSecond">也能找回来。</span></h2>
-          <p data-i18n="sceneDescription">海报做到一半，你想起那张存过的黑猫插画。相册和收藏夹都翻了一遍，还是没找到。打开 TADA!，把脑海里那一幕说出来，就能从自己的收藏里找回它。</p>
+          <p data-i18n="sceneDescription">比如，你想找一张收藏过的黑猫插画做海报。打开 TADA!，输入你记得的画面，就能在自己的收藏库里找到它。</p>
           <blockquote class="search-example">
             <span class="search-icon" aria-hidden="true"></span>
             <p data-i18n="searchExample">好像是沙发上趴着一只黑猫</p>

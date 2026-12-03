@@ -23,7 +23,7 @@ const productTranslations = {
   originPurpose: "That’s why we built TADA! Keep your references in one library. When you need an image, describe what you remember to find it again.",
   seeItWork: "See it in action",
   coverVideoLabel: "TADA! product introduction in English",
-  coverSoundTip: "English interface demo · Starts muted. Turn on sound in the player.",
+  coverSoundTip: "Starts muted. Turn on sound in the player.",
   sceneTitleFirst: "Only remember",
   sceneTitleSecond: "what it looked like?",
   sceneDescription: "Say you want to use a black cat illustration you saved for a poster. Open TADA! and describe what you remember to find it in your library.",
